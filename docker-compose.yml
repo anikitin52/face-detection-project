@@ -1,13 +1,16 @@
+
 services:
   detector:
-    build: .
+    image: ghcr.io/anikitin52/face-detection-project:latest
+    pull_policy: always
     command: uvicorn web.app:app --host 0.0.0.0 --port 8000
     ports:
       - "8010:8000"
     restart: unless-stopped
 
   annotation:
-    build: .
+    image: ghcr.io/anikitin52/face-detection-project:latest
+    pull_policy: always
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
     ports:
       - "8011:8000"
