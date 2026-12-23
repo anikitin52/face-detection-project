@@ -1,0 +1,16 @@
+services:
+  detector:
+    build: .
+    command: uvicorn web.app:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8010:8000"
+    restart: unless-stopped
+
+  annotation:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8011:8000"
+    volumes:
+      - ./dataset:/app/dataset
+    restart: unless-stopped
