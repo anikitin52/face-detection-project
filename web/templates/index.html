@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Face Detection</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">F</div>
+            <span>Face<span class="logo-accent">Detection</span></span>
+        </div>
+
+        <div class="header-status">
+            <span class="status-dot"></span>
+            Модель готова к работе
+        </div>
+    </header>
+
+
+    <main>
+
+        <section class="hero">
+            <div class="eyebrow">COMPUTER VISION PROJECT</div>
+
+            <h1>
+                Детектирование лиц<br>
+                <span>на изображениях</span>
+            </h1>
+
+            <p class="hero-description">
+                Загрузите изображение, чтобы обнаружить лица
+                с помощью нейросетевой модели FaceDetector V2.
+            </p>
+        </section>
+
+
+        <section class="workspace">
+
+            <div class="main-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Изображение</h2>
+                        <p>Выберите фотографию для анализа</p>
+                    </div>
+
+                    <span class="format-label">JPG / PNG</span>
+                </div>
+
+
+                <div class="upload-area" id="uploadArea">
+
+                    <input
+                        type="file"
+                        id="fileInput"
+                        accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                        hidden
+                    >
+
+                    <div class="upload-content" id="uploadContent">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7">
+                                <path d="M12 16V4"/>
+                                <path d="m7 9 5-5 5 5"/>
+                                <path d="M20 16.5v2A1.5 1.5 0 0 1 18.5 20h-13A1.5 1.5 0 0 1 4 18.5v-2"/>
+                            </svg>
+                        </div>
+
+                        <h3>Перетащите изображение сюда</h3>
+
+                        <p>или выберите файл с компьютера</p>
+
+                        <button
+                            class="secondary-button"
+                            id="selectButton"
+                            type="button">
+                            Выбрать изображение
+                        </button>
+
+                        <span class="upload-hint">
+                            Поддерживаются JPG, JPEG и PNG
+                        </span>
+                    </div>
+
+
+                    <div class="preview-container" id="previewContainer" hidden>
+                        <img id="previewImage" alt="Предпросмотр изображения">
+                        <button class="remove-button" id="removeButton"
+                                type="button" title="Удалить изображение">
+                            ×
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="file-info" id="fileInfo" hidden>
+                    <div class="file-icon">IMG</div>
+
+                    <div class="file-details">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                    </div>
+
+                    <span class="file-ready">Готово</span>
+                </div>
+
+
+                <div class="actions">
+                    <button
+                        class="primary-button"
+                        id="detectButton"
+                        type="button"
+                        disabled>
+
+                        <span id="buttonText">Обнаружить лица</span>
+
+                        <span class="button-loader" id="buttonLoader" hidden></span>
+                    </button>
+
+                    <button
+                        class="clear-button"
+                        id="clearButton"
+                        type="button"
+                        disabled>
+                        Очистить
+                    </button>
+                </div>
+
+            </div>
+
+
+            <aside class="results-panel">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Результаты</h2>
+                        <p>Статистика обнаружения</p>
+                    </div>
+                </div>
+
+
+                <div class="result-placeholder" id="resultPlaceholder">
+                    <div class="placeholder-icon">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <circle cx="9" cy="9" r="2"/>
+                            <path d="m21 15-5-5L5 21"/>
+                        </svg>
+                    </div>
+
+                    <h3>Результатов пока нет</h3>
+
+                    <p>
+                        Загрузите изображение и нажмите
+                        «Обнаружить лица»
+                    </p>
+                </div>
+
+
+                <div class="result-content" id="resultContent" hidden>
+
+                    <div class="main-stat">
+                        <div class="stat-label">Обнаружено лиц</div>
+                        <div class="stat-number" id="facesCount">0</div>
+                        <div class="stat-caption">Найдено на изображении</div>
+                    </div>
+
+                    <div class="stats-divider"></div>
+
+                    <div class="stat-row">
+                        <span>Время обработки</span>
+                        <strong id="inferenceTime">0 мс</strong>
+                    </div>
+
+                    <div class="stat-row">
+                        <span>Размер изображения</span>
+                        <strong id="imageDimensions">—</strong>
+                    </div>
+
+                    <div class="stats-divider"></div>
+
+                    <div class="detections-heading">
+                        <h3>Найденные лица</h3>
+                        <span id="detectionsBadge">0</span>
+                    </div>
+
+                    <div class="detections-list" id="detectionsList">
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <section class="visualization-panel" id="visualizationPanel" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <h2>Результат детектирования</h2>
+                    <p>Изображение с рамками обнаруженных лиц</p>
+                </div>
+
+                <span class="result-badge">Обработано</span>
+            </div>
+
+            <div class="canvas-container">
+                <canvas id="resultCanvas"></canvas>
+            </div>
+
+        </section>
+
+
+        <footer>
+            <span>Face Detection Project</span>
+            <span>FaceDetector V2 · ONNX Runtime</span>
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

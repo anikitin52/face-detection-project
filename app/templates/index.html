@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Разметка лиц</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Разметка лиц</h1>
+      <p>Обведите каждое лицо прямоугольником</p>
+    </div>
+    <div class="stats">
+      <span>Осталось: <b id="remaining">—</b></span>
+      <span>Размечено: <b id="completed">—</b></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <button id="previousBtn" class="secondary" disabled>← Предыдущая</button>
+      <span id="filename" class="filename">Загрузка фотографии…</span>
+      <button id="nextBtn" class="secondary">Следующая →</button>
+    </section>
+
+    <section class="canvas-wrap">
+      <div id="emptyState" class="empty-state">Загрузка фотографии…</div>
+      <canvas id="canvas" hidden></canvas>
+    </section>
+
+    <section class="controls">
+      <div class="left-controls">
+        <button id="undoBtn" class="secondary" disabled>Отменить</button>
+        <button id="deleteBtn" class="secondary" disabled>Удалить рамку</button>
+        <button id="noFacesBtn" class="secondary">Нет лиц</button>
+      </div>
+      <div class="right-controls">
+        <span id="draftStatus" class="status">Черновик ещё не сохранён</span>
+        <button id="saveBtn" class="primary">Сохранить и продолжить</button>
+      </div>
+    </section>
+    <p class="hint">Рисование: зажмите левую кнопку мыши и протяните. Перемещение: перетащите рамку. Изменение размера: перетащите квадрат в правом нижнем углу. Удаление: выберите рамку и нажмите Delete.</p>
+    <div id="message" class="message" role="status"></div>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>
